@@ -1,0 +1,13 @@
+{
+  "name": "habitflow",
+  "version": "1.0.0",
+  "description": "HabitFlow iOS App",
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/assets": "^3.0.5"
+  }
+}
