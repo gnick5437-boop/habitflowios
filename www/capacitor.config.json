@@ -1,0 +1,8 @@
+{
+  "appId": "com.habitflow.app",
+  "appName": "HabitFlow",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
