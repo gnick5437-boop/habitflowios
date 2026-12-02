@@ -1,0 +1,1464 @@
+[12/2/2026 9:11 PM] Nove: <!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="AuraLedger" />
+<title>AuraLedger — Wealth & Salary Studio</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --bg-elev: #12161c;
+    --glass: rgba(22, 27, 34, 0.72);
+    --glass-strong: rgba(26, 32, 41, 0.88);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-highlight: rgba(255, 255, 255, 0.16);
+    --text: #f3f5f8;
+    --text-muted: #8b95a5;
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45, 212, 191, 0.14);
+    --gold: #d4af37;
+    --inc: #22c55e;
+    --inc-soft: rgba(34, 197, 94, 0.14);
+    --exp: #ef4444;
+    --exp-soft: rgba(239, 68, 68, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --radius: 20px;
+    --radius-sm: 13px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  }
+
+  [data-theme="amoled"] {
+    --bg: #000000;
+    --bg-elev: #07080a;
+    --glass: rgba(12, 14, 18, 0.82);
+    --glass-strong: rgba(16, 18, 23, 0.94);
+    --border: rgba(255, 255, 255, 0.07);
+    --border-highlight: rgba(255, 255, 255, 0.14);
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
+  }
+
+  [data-theme="alabaster"] {
+    --bg: #f4f5f7;
+    --bg-elev: #ffffff;
+    --glass: rgba(255, 255, 255, 0.78);
+    --glass-strong: rgba(255, 255, 255, 0.94);
+    --border: rgba(15, 23, 42, 0.08);
+    --border-highlight: rgba(15, 23, 42, 0.14);
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --accent: #0d9488;
+    --accent-soft: rgba(13, 148, 136, 0.12);
+    --gold: #b45309;
+    --inc: #16a34a;
+    --inc-soft: rgba(22, 163, 74, 0.12);
+    --exp: #dc2626;
+    --exp-soft: rgba(220, 38, 38, 0.12);
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 480px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(45, 212, 191, 0.2), rgba(212, 175, 55, 0.12));
+    border: 1px solid var(--border-highlight);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill-btn {
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    color: var(--text);
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+[12/2/2026 9:11 PM] Nove: .pill-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Liquid Glass Card */
+  .glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border);
+    border-top-color: var(--border-highlight);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  /* Hero Balance Card */
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .month-select {
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .hero-balance {
+    font-size: 31px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    margin: 4px 0 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 10px;
+  }
+
+  .stat-head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+
+  .stat-val {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .c-inc { color: var(--inc); }
+  .c-exp { color: var(--exp); }
+  .c-acc { color: var(--accent); }
+  .c-gold { color: var(--gold); }
+
+  /* Controls & Filters */
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .search-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .input-field {
+    width: 100%;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-wrap .input-field {
+    padding-left: 36px;
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+  }
+
+  .seg-tabs {
+    display: flex;
+    background: var(--bg-elev);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .seg-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .seg-btn.active {
+    background: var(--glass-strong);
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Transaction Items */
+  .tx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .tx-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px;
+    transition: transform 0.15s ease;
+  }
+
+  .tx-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .tx-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .tx-icon.inc { background: var(--inc-soft); color: var(--inc); }
+  .tx-icon.exp { background: var(--exp-soft); color: var(--exp); }
+
+  .tx-info {
+    min-width: 0;
+  }
+
+  .tx-title {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tx-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+[12/2/2026 9:11 PM] Nove: .tx-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .tx-amt {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: var(--text-muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .icon-btn:hover {
+    color: var(--text);
+  }
+
+  /* Analytics */
+  .donut-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0 14px;
+    position: relative;
+  }
+
+  .donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -56%);
+    text-align: center;
+  }
+
+  .donut-center small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .donut-center strong {
+    font-size: 16px;
+    font-weight: 750;
+  }
+
+  .cat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .cat-row:last-child { border-bottom: none; }
+
+  .cat-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  /* Financial Tools */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  .form-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .result-panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px;
+    margin-top: 10px;
+  }
+
+  .res-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 5px 0;
+  }
+
+  .res-row.total {
+    border-top: 1px solid var(--border);
+    margin-top: 6px;
+    padding-top: 9px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .primary-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #2dd4bf, #0d9488);
+    color: #042f2e;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 10px;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .primary-btn:active { transform: scale(0.98); }
+
+  .secondary-btn {
+    width: 100%;
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  /* Progress Bar */
+  .prog-track {
+    width: 100%;
+    height: 8px;
+    background: var(--bg);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  /* Bottom Navigation & FAB */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--glass-strong);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid var(--border);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 50;
+  }
+
+  .nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 10px;
+  }
+
+  .nav-item.active {
+    color: var(--accent);
+  }
+[12/2/2026 9:11 PM] Nove: .fab-add {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+    color: #042f2e;
+    border: none;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(45, 212, 191, 0.32);
+    cursor: pointer;
+    transform: translateY(-6px);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 560px;
+    background: var(--bg-elev);
+    border-top: 1px solid var(--border-highlight);
+    border-radius: 24px 24px 0 0;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+
+  .cat-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .cat-chip.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* Single-Slot Toast */
+  .toast {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--glass-strong);
+    border: 1px solid var(--border-highlight);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    z-index: 200;
+    opacity: 0;
+    transition: all 0.25s ease;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+[12/2/2026 9:11 PM] Nove: <body>
+<div id="toast" class="toast"></div>
+
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo" id="brand-icon"></div>
+      <div>
+        <div class="brand-title">AuraLedger</div>
+        <div class="brand-sub" data-i18n="subtitle">Quiet Luxury Wealth</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn" id="lang-btn" onclick="toggleLang()">EN</button>
+      <button class="pill-btn" id="theme-btn" onclick="cycleTheme()">Obsidian</button>
+    </div>
+  </header>
+
+  <!-- Hero Summary Card -->
+  <section class="glass-card">
+    <div class="hero-top">
+      <span class="hero-label" data-i18n="net_balance">NET BALANCE</span>
+      <input type="month" id="month-filter" class="month-select" onchange="renderAll()" />
+    </div>
+    <div class="hero-balance" id="net-balance">0</div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-head" data-i18n="income">Income</div>
+        <div class="stat-val c-inc" id="total-income">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-head" data-i18n="expense">Expense</div>
+        <div class="stat-val c-exp" id="total-expense">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-head" data-i18n="savings_rate">Savings</div>
+        <div class="stat-val c-acc" id="savings-rate">0%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: LEDGER -->
+  <main id="tab-ledger" class="view-section active">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="search-input" class="input-field" placeholder="Search transactions..." oninput="renderLedger()" />
+      </div>
+    </div>
+
+    <div class="seg-tabs">
+      <button class="seg-btn active" data-filter="all" onclick="setTypeFilter('all', this)" data-i18n="all">All</button>
+      <button class="seg-btn" data-filter="income" onclick="setTypeFilter('income', this)" data-i18n="income">Income</button>
+      <button class="seg-btn" data-filter="expense" onclick="setTypeFilter('expense', this)" data-i18n="expense">Expense</button>
+    </div>
+
+    <div id="tx-list" class="tx-list"></div>
+    <div id="tx-empty" class="glass-card" style="text-align:center;color:var(--text-muted);font-size:13px;display:none;" data-i18n="empty_tx">
+      No transactions recorded for this period. Tap + to add salary, income, or expense.
+    </div>
+  </main>
+
+  <!-- TAB 2: ANALYTICS -->
+  <section id="tab-analytics" class="view-section">
+    <div class="glass-card">
+      <div class="hero-label" style="margin-bottom:10px;" data-i18n="exp_breakdown">EXPENSE BREAKDOWN</div>
+      <div class="donut-wrap">
+        <svg id="donut-svg" width="180" height="180" viewBox="0 0 180 180"></svg>
+        <div class="donut-center">
+          <small data-i18n="total_spent">Total Spent</small>
+          <strong id="donut-total">0</strong>
+        </div>
+      </div>
+      <div id="category-breakdown"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="hero-label" style="margin-bottom:10px;" data-i18n="cashflow_health">CASHFLOW RATIO</div>
+      <div class="res-row">
+        <span data-i18n="income">Income</span>
+        <strong class="c-inc" id="bar-income">0</strong>
+      </div>
+      <div class="res-row">
+        <span data-i18n="expense">Expense</span>
+        <strong class="c-exp" id="bar-expense">0</strong>
+      </div>
+      <div class="res-row total">
+        <span data-i18n="net_saved">Net Saved</span>
+        <strong class="c-gold" id="bar-savings">0</strong>
+      </div>
+    </div>
+  </section>
+[12/2/2026 9:11 PM] Nove: <!-- TAB 3: FINANCIAL TOOLS SUITE -->
+  <section id="tab-tools" class="view-section">
+    <div class="seg-tabs">
+      <button class="seg-btn active" onclick="switchTool('tool-salary', this)" data-i18n="tool_sal">Salary & OT</button>
+      <button class="seg-btn" onclick="switchTool('tool-budget', this)" data-i18n="tool_bud">50/30/20</button>
+      <button class="seg-btn" onclick="switchTool('tool-goal', this)" data-i18n="tool_goal">Goal</button>
+      <button class="seg-btn" onclick="switchTool('tool-emi', this)" data-i18n="tool_emi">Loan EMI</button>
+    </div>
+
+    <!-- Tool 1: Salary & Overtime Calculator -->
+    <div id="tool-salary" class="glass-card tool-pane">
+      <div class="hero-label" style="margin-bottom:12px;" data-i18n="sal_calc_title">SALARY & OVERTIME CALCULATOR</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" data-i18n="base_salary">Base Monthly Salary</label>
+          <input type="number" id="sal-base" class="input-field" value="300000" oninput="calcSalary()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="work_days">Working Days / Mo</label>
+          <input type="number" id="sal-days" class="input-field" value="26" oninput="calcSalary()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="ot_hours">Overtime Hours</label>
+          <input type="number" id="sal-ot-hrs" class="input-field" value="10" oninput="calcSalary()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="ot_mult">OT Multiplier (x)</label>
+          <input type="number" step="0.5" id="sal-ot-rate" class="input-field" value="1.5" oninput="calcSalary()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="bonus_allow">Bonus / Allowance</label>
+          <input type="number" id="sal-bonus" class="input-field" value="20000" oninput="calcSalary()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="deductions">Deductions / Leave</label>
+          <input type="number" id="sal-deduct" class="input-field" value="0" oninput="calcSalary()" />
+        </div>
+      </div>
+      <div class="result-panel">
+        <div class="res-row"><span data-i18n="daily_rate">Daily Rate (8h)</span><strong id="sal-daily-out">0</strong></div>
+        <div class="res-row"><span data-i18n="ot_pay">Overtime Pay</span><strong class="c-acc" id="sal-ot-out">0</strong></div>
+        <div class="res-row total"><span data-i18n="net_takehome">Net Take-Home Pay</span><strong class="c-inc" id="sal-net-out">0</strong></div>
+      </div>
+      <button class="primary-btn" onclick="logSalaryToLedger()" data-i18n="log_salary_btn">+ Record Net Salary to Ledger</button>
+    </div>
+
+    <!-- Tool 2: 50/30/20 Smart Budget -->
+    <div id="tool-budget" class="glass-card tool-pane" style="display:none;">
+      <div class="hero-label" style="margin-bottom:12px;" data-i18n="bud_title">50 / 30 / 20 SMART ALLOCATION</div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label class="form-label" data-i18n="monthly_income_in">Monthly Take-Home Income</label>
+        <input type="number" id="bud-income" class="input-field" value="350000" oninput="calcBudget()" />
+      </div>
+      <div class="result-panel">
+        <div class="res-row"><span data-i18n="needs_50">Needs (50% Essential)</span><strong id="bud-needs-val">0</strong></div>
+        <div class="res-row"><span data-i18n="wants_30">Wants (30% Lifestyle)</span><strong class="c-gold" id="bud-wants-val">0</strong></div>
+        <div class="res-row total"><span data-i18n="save_20">Savings & Invest (20%)</span><strong class="c-inc" id="bud-save-val">0</strong></div>
+      </div>
+    </div>
+[12/2/2026 9:11 PM] Nove: <!-- Tool 3: Savings Goal Planner -->
+    <div id="tool-goal" class="glass-card tool-pane" style="display:none;">
+      <div class="hero-label" style="margin-bottom:12px;" data-i18n="goal_title">SAVINGS GOAL PLANNER</div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label" data-i18n="target_amt">Target Goal Amount</label>
+          <input type="number" id="sav-target" class="input-field" value="2000000" oninput="calcGoal()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="current_saved">Current Saved</label>
+          <input type="number" id="sav-current" class="input-field" value="400000" oninput="calcGoal()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="monthly_save">Monthly Deposit</label>
+          <input type="number" id="sav-monthly" class="input-field" value="150000" oninput="calcGoal()" />
+        </div>
+      </div>
+      <div class="result-panel">
+        <div class="res-row"><span data-i18n="completion">Progress</span><strong class="c-acc" id="sav-pct-out">20%</strong></div>
+        <div class="prog-track"><div class="prog-fill" id="sav-bar" style="width:20%"></div></div>
+        <div class="res-row total"><span data-i18n="est_months">Estimated Time</span><strong class="c-gold" id="sav-months-out">11 Months</strong></div>
+      </div>
+    </div>
+
+    <!-- Tool 4: Loan / Installment EMI Calculator -->
+    <div id="tool-emi" class="glass-card tool-pane" style="display:none;">
+      <div class="hero-label" style="margin-bottom:12px;" data-i18n="emi_title">INSTALLMENT & LOAN EMI</div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label" data-i18n="loan_principal">Principal Amount</label>
+          <input type="number" id="emi-amount" class="input-field" value="1000000" oninput="calcEMI()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="annual_rate">Annual Interest (%)</label>
+          <input type="number" step="0.1" id="emi-rate" class="input-field" value="12" oninput="calcEMI()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="tenure_mo">Months</label>
+          <input type="number" id="emi-months" class="input-field" value="12" oninput="calcEMI()" />
+        </div>
+      </div>
+      <div class="result-panel">
+        <div class="res-row"><span data-i18n="total_interest">Total Interest</span><strong class="c-exp" id="emi-interest-out">0</strong></div>
+        <div class="res-row"><span data-i18n="total_payable">Total Payable</span><strong id="emi-total-out">0</strong></div>
+        <div class="res-row total"><span data-i18n="monthly_emi">Monthly Payment</span><strong class="c-acc" id="emi-monthly-out">0</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SETTINGS & BACKUP -->
+  <section id="tab-settings" class="view-section">
+    <div class="glass-card">
+      <div class="hero-label" style="margin-bottom:12px;" data-i18n="preferences">PREFERENCES</div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label class="form-label" data-i18n="currency">Currency Symbol</label>
+        <select id="currency-select" class="input-field" onchange="changeCurrency(this.value)">
+          <option value="MMK">MMK (Ks)</option>
+          <option value="USD">USD ($)</option>
+          <option value="THB">THB (฿)</option>
+          <option value="SGD">SGD (S$)</option>
+          <option value="JPY">JPY (¥)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="hero-label" style="margin-bottom:10px;" data-i18n="cloud_backup">CLOUD & FILE BACKUP</div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.5;" data-i18n="backup_desc">
+[12/2/2026 9:11 PM] Nove: Export your encrypted JSON ledger to Google Drive, Files, or clipboard to restore on any iOS or Android device.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <button class="secondary-btn" onclick="exportBackupFile()" data-i18n="export_json">Export / Share</button>
+        <button class="secondary-btn" onclick="copyBackupJSON()" data-i18n="copy_json">Copy Backup</button>
+      </div>
+      <textarea id="backup-area" class="input-field" rows="3" placeholder="Paste JSON backup data here to restore..."></textarea>
+      <button class="primary-btn" onclick="restoreBackupJSON()" data-i18n="restore_btn">Restore From Backup Data</button>
+    </div>
+  </section>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-ledger" onclick="switchTab('ledger')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg>
+    <span data-i18n="nav_ledger">Ledger</span>
+  </button>
+  <button class="nav-item" id="nav-analytics" onclick="switchTab('analytics')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+    <span data-i18n="nav_stats">Analytics</span>
+  </button>
+  <button class="fab-add" onclick="openTxModal()" aria-label="Add Transaction">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <button class="nav-item" id="nav-tools" onclick="switchTab('tools')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+    <span data-i18n="nav_tools">Tools</span>
+  </button>
+  <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+    <span data-i18n="nav_settings">Settings</span>
+  </button>
+</nav>
+
+<!-- Add / Edit Transaction Modal -->
+<div id="tx-modal" class="modal-backdrop" onclick="if(event.target===this) closeTxModal()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong id="modal-title" style="font-size:16px;">New Entry</strong>
+      <button class="icon-btn" onclick="closeTxModal()">✕</button>
+    </div>
+
+    <input type="hidden" id="tx-id" />
+    <div class="seg-tabs">
+      <button type="button" class="seg-btn active" id="tx-type-inc" onclick="setModalType('income')" data-i18n="income">Income</button>
+      <button type="button" class="seg-btn" id="tx-type-exp" onclick="setModalType('expense')" data-i18n="expense">Expense</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label" data-i18n="amount">Amount</label>
+[12/2/2026 9:11 PM] Nove: <input type="number" id="tx-amount" class="input-field" placeholder="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="date">Date</label>
+        <input type="date" id="tx-date" class="input-field" />
+      </div>
+      <div class="form-group full">
+        <label class="form-label" data-i18n="title_note">Title / Description</label>
+        <input type="text" id="tx-title" class="input-field" placeholder="e.g. Monthly Salary, Lunch..." />
+      </div>
+    </div>
+
+    <label class="form-label" data-i18n="category">Category</label>
+    <div id="tx-cat-grid" class="cat-grid"></div>
+
+    <button class="primary-btn" onclick="saveTransaction()" data-i18n="save_entry">Save Transaction</button>
+  </div>
+</div>
+[12/2/2026 9:14 PM] Nove: <script>
+const STORAGE_KEY = 'auraledger_v1_data';
+
+const ICONS = {
+  brand: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h.01M2 10h20"/></svg>,
+  salary: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>,
+  bonus: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+  business: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>,
+  food: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>,
+  transport: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>,
+  bills: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+  shopping: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>,
+  other: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+};
+
+const CATEGORIES = [
+  { id: 'salary', en: 'Salary', mm: 'လစာ', type: 'income', color: '#22c55e' },
+  { id: 'bonus', en: 'OT / Bonus', mm: 'အချိန်ပို/ဆုကြေး', type: 'income', color: '#2dd4bf' },
+  { id: 'business', en: 'Side Income', mm: 'အပိုဝင်ငွေ', type: 'income', color: '#d4af37' },
+  { id: 'food', en: 'Food', mm: 'စားသောက်စရိတ်', type: 'expense', color: '#f97316' },
+  { id: 'transport', en: 'Transport', mm: 'သွားလာစရိတ်', type: 'expense', color: '#38bdf8' },
+  { id: 'bills', en: 'Bills / Rent', mm: 'မီတာ/အိမ်လခ', type: 'expense', color: '#a855f7' },
+  { id: 'shopping', en: 'Shopping', mm: 'အသုံးအဆောင်', type: 'expense', color: '#ec4899' },
+  { id: 'other', en: 'General', mm: 'အထွေထွေ', type: 'both', color: '#94a3b8' }
+];
+
+const I18N = {
+  en: {
+    subtitle: 'Quiet Luxury Wealth', net_balance: 'NET BALANCE', income: 'Income', expense: 'Expense',
+    savings_rate: 'Savings', all: 'All', empty_tx: 'No transactions recorded for this period. Tap + to add.',
+    exp_breakdown: 'EXPENSE BREAKDOWN', total_spent: 'Total Spent', cashflow_health: 'CASHFLOW RATIO',
+    net_saved: 'Net Saved', tool_sal: 'Salary & OT', tool_bud: '50/30/20', tool_goal: 'Goal', tool_emi: 'Loan EMI',
+    sal_calc_title: 'SALARY & OVERTIME CALCULATOR', base_salary: 'Base Monthly Salary', work_days: 'Working Days / Mo',
+    ot_hours: 'Overtime Hours', ot_mult: 'OT Multiplier (x)', bonus_allow: 'Bonus / Allowance',
+    deductions: 'Deductions / Leave', daily_rate: 'Daily Rate (8h)', ot_pay: 'Overtime Pay',
+    net_takehome: 'Net Take-Home Pay', log_salary_btn: '+ Record Net Salary to Ledger',
+    bud_title: '50 / 30 / 20 SMART ALLOCATION', monthly_income_in: 'Monthly Take-Home Income',
+[12/2/2026 9:14 PM] Nove: needs_50: 'Needs (50% Essential)', wants_30: 'Wants (30% Lifestyle)', save_20: 'Savings & Invest (20%)',
+    goal_title: 'SAVINGS GOAL PLANNER', target_amt: 'Target Goal Amount', current_saved: 'Current Saved',
+    monthly_save: 'Monthly Deposit', completion: 'Progress', est_months: 'Estimated Time',
+    emi_title: 'INSTALLMENT & LOAN EMI', loan_principal: 'Principal Amount', annual_rate: 'Annual Interest (%)',
+    tenure_mo: 'Months', total_interest: 'Total Interest', total_payable: 'Total Payable',
+    monthly_emi: 'Monthly Payment', preferences: 'PREFERENCES', currency: 'Currency Symbol',
+    cloud_backup: 'CLOUD & FILE BACKUP', export_json: 'Export / Share', copy_json: 'Copy Backup',
+    restore_btn: 'Restore From Backup Data', nav_ledger: 'Ledger', nav_stats: 'Analytics',
+    nav_tools: 'Tools', nav_settings: 'Settings', amount: 'Amount', date: 'Date',
+    title_note: 'Title / Description', category: 'Category', save_entry: 'Save Transaction'
+  },
+  mm: {
+    subtitle: 'လစာနှင့် ငွေစာရင်းစီမံခန့်ခွဲမှု', net_balance: 'လက်ကျန်ငွေစုစုပေါင်း', income: 'ဝင်ငွေ', expense: 'ထွက်ငွေ',
+    savings_rate: 'စုဆောင်းနိုင်မှု', all: 'အားလုံး', empty_tx: 'ယခုလအတွက် စာရင်းမရှိသေးပါ။ အောက်ခြေ + ခလုတ်နှိပ်၍ ထည့်ပါ။',
+    exp_breakdown: 'အသုံးစရိတ် ခွဲခြမ်းစိတ်ဖြာချက်', total_spent: 'စုစုပေါင်းသုံးငွေ', cashflow_health: 'ဝင်ငွေနှင့် ထွက်ငွေ အချိုး',
+    net_saved: 'အသားတင်စုမိငွေ', tool_sal: 'လစာ/OT', tool_bud: '၅၀/၃၀/၂၀', tool_goal: 'စုငွေပန်းတိုင်', tool_emi: 'အရစ်ကျ',
+    sal_calc_title: 'လစာနှင့် အချိန်ပို (OT) တွက်ချက်စက်', base_salary: 'အခြေခံလစာ', work_days: 'တစ်လအလုပ်ဆင်းရက်',
+    ot_hours: 'အချိန်ပိုနာရီ (OT)', ot_mult: 'OT နှုန်းထား (ဆ)', bonus_allow: 'ရက်မှန်ကြေး / ဘောနပ်စ်',
+    deductions: 'ဖြတ်တောက်ငွေ / ခွင့်ရက်', daily_rate: 'တစ်ရက်လုပ်အားခ', ot_pay: 'အချိန်ပိုကြေး (OT)',
+    net_takehome: 'အသားတင်ရရှိမည့်လစာ', log_salary_btn: '+ တွက်ပြီးလစာကို စာရင်းထဲထည့်မည်',
+    bud_title: '၅၀ / ၃၀ / ၂၀ ငွေကြေးခွဲဝေမှုစနစ်', monthly_income_in: 'လစဉ်အသားတင်ဝင်ငွေ',
+    needs_50: 'မရှိမဖြစ်သုံးစရိတ် (၅၀%)', wants_30: 'ကိုယ်ပိုင်အသုံးစရိတ် (၃၀%)', save_20: 'စုဆောင်းရင်းနှီးငွေ (၂၀%)',
+    goal_title: 'စုငွေပန်းတိုင် တွက်ချက်စက်', target_amt: 'စုဆောင်းလိုသည့်ပမာဏ', current_saved: 'လက်ရှိစုမိပြီးငွေ',
+    monthly_save: 'တစ်လစုနိုင်မည့်ငွေ', completion: 'ပြီးစီးမှုရာခိုင်နှုန်း', est_months: 'ကြာမြင့်မည့်အချိန်',
+    emi_title: 'အရစ်ကျ ငွေပေးချေမှု တွက်စက်', loan_principal: 'ချေးငွေ / ပစ္စည်းတန်ဖိုး', annual_rate: 'တစ်နှစ်အတိုးနှုန်း (%)',
+    tenure_mo: 'လအရေအတွက်', total_interest: 'စုစုပေါင်းအတိုးငွေ', total_payable: 'စုစုပေါင်းပေးချေရမည့်ငွေ',
+    monthly_emi: 'လစဉ်သွင်းရမည့်ငွေ', preferences: 'အပြင်အဆင်များ', currency: 'ငွေကြေးသင်္ကေတ',
+    cloud_backup: 'ဒေတာသိမ်းဆည်းခြင်း (BACKUP)', export_json: 'ဖိုင်ထုတ်မည် / Share', copy_json: 'Backup Copy ယူမည်',
+    restore_btn: 'Backup ဒေတာ ပြန်ထည့်မည်', nav_ledger: 'စာရင်း', nav_stats: 'ဇယား',
+    nav_tools: 'တွက်စက်', nav_settings: 'ဆက်တင်', amount: 'ငွေပမာဏ', date: 'ရက်စွဲ',
+    title_note: 'အကြောင်းအရာ', category: 'အမျိုးအစား', save_entry: 'စာရင်းသိမ်းမည်'
+  }
+};
+[12/2/2026 9:14 PM] Nove: let state = {
+  lang: 'en',
+  theme: 'obsidian',
+  currency: 'MMK',
+  filterType: 'all',
+  modalType: 'income',
+  modalCat: 'salary',
+  transactions: []
+};
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+  if (!state.transactions || !state.transactions.length) {
+    const today = new Date().toISOString().slice(0, 10);
+    state.transactions = [
+      { id: '1', type: 'income', title: 'Monthly Salary', amount: 350000, category: 'salary', date: today },
+      { id: '2', type: 'expense', title: 'Daily Meals & Coffee', amount: 45000, category: 'food', date: today }
+    ];
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function fmtMoney(n) {
+  const num = Math.round(Number(n) || 0).toLocaleString('en-US');
+  const sym = { MMK: ' Ks', USD: '$', THB: '฿', SGD: 'S$', JPY: '¥' }[state.currency] || '';
+  return state.currency === 'MMK' ? num + sym : sym + num;
+}
+
+function applyThemeAndLang() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const tNames = { obsidian: 'Obsidian', amoled: 'Black', alabaster: 'Light' };
+  document.getElementById('theme-btn').textContent = tNames[state.theme] || 'Obsidian';
+  document.getElementById('lang-btn').textContent = state.lang.toUpperCase();
+  document.getElementById('currency-select').value = state.currency;
+
+  const dict = I18N[state.lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+}
+
+function toggleLang() {
+  state.lang = state.lang === 'en' ? 'mm' : 'en';
+  saveState();
+  applyThemeAndLang();
+  renderAll();
+}
+
+function cycleTheme() {
+  const order = ['obsidian', 'amoled', 'alabaster'];
+  state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+  saveState();
+  applyThemeAndLang();
+}
+
+function changeCurrency(val) {
+  state.currency = val;
+  saveState();
+  renderAll();
+  showToast('Currency updated');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('nav-' + tab).classList.add('active');
+  if (tab === 'analytics') renderAnalytics();
+}
+
+function switchTool(toolId, btn) {
+  document.querySelectorAll('.tool-pane').forEach(p => p.style.display = 'none');
+  document.getElementById(toolId).style.display = 'block';
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function setTypeFilter(type, btn) {
+  state.filterType = type;
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLedger();
+}
+
+function getFilteredTx() {
+  const month = document.getElementById('month-filter').value;
+  return state.transactions.filter(t => !month || t.date.startsWith(month));
+}
+
+function renderSummary() {
+  const list = getFilteredTx();
+  const inc = list.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+  const exp = list.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+  const net = inc - exp;
+  const rate = inc > 0 ? Math.max(0, Math.round(((inc - exp) / inc) * 100)) : 0;
+
+  document.getElementById('net-balance').textContent = fmtMoney(net);
+  document.getElementById('total-income').textContent = fmtMoney(inc);
+  document.getElementById('total-expense').textContent = fmtMoney(exp);
+  document.getElementById('savings-rate').textContent = rate + '%';
+}
+[12/2/2026 9:14 PM] Nove: function renderLedger() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const list = getFilteredTx().filter(t => {
+    if (state.filterType !== 'all' && t.type !== state.filterType) return false;
+    if (q && !t.title.toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => b.date.localeCompare(a.date));
+
+  const box = document.getElementById('tx-list');
+  const empty = document.getElementById('tx-empty');
+  if (!list.length) {
+    box.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  box.innerHTML = list.map(t => {
+    const cat = CATEGORIES.find(c => c.id === t.category) || CATEGORIES[7];
+    const catLabel = state.lang === 'mm' ? cat.mm : cat.en;
+    const sign = t.type === 'income' ? '+' : '-';
+    const cls = t.type === 'income' ? 'inc' : 'exp';
+    return 
+      <div class="tx-item">
+        <div class="tx-left">
+          <div class="tx-icon ${cls}">${ICONS[cat.id] || ICONS.other}</div>
+          <div class="tx-info">
+            <div class="tx-title">${t.title}</div>
+            <div class="tx-meta">${catLabel} • ${t.date}</div>
+          </div>
+        </div>
+        <div class="tx-right">
+          <span class="tx-amt c-${cls}">${sign}${fmtMoney(t.amount)}</span>
+          <button class="icon-btn" onclick="editTx('${t.id}')" title="Edit">✎</button>
+          <button class="icon-btn" onclick="deleteTx('${t.id}')" title="Delete">✕</button>
+        </div>
+      </div>;
+  }).join('');
+}
+
+function renderAnalytics() {
+  const list = getFilteredTx();
+  const inc = list.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+  const expList = list.filter(t => t.type === 'expense');
+  const exp = expList.reduce((s, t) => s + Number(t.amount), 0);
+
+  document.getElementById('donut-total').textContent = fmtMoney(exp);
+  document.getElementById('bar-income').textContent = fmtMoney(inc);
+  document.getElementById('bar-expense').textContent = fmtMoney(exp);
+  document.getElementById('bar-savings').textContent = fmtMoney(inc - exp);
+
+  const svg = document.getElementById('donut-svg');
+  const breakdown = document.getElementById('category-breakdown');
+  const r = 68, circ = 2 * Math.PI * r;
+
+  if (exp <= 0) {
+    svg.innerHTML = <circle cx="90" cy="90" r="${r}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="18"/>;
+    breakdown.innerHTML = '';
+    return;
+  }
+
+  const grouped = {};
+  expList.forEach(t => grouped[t.category] = (grouped[t.category] || 0) + Number(t.amount));
+
+  let offset = 0;
+  let circles = '';
+  let rows = '';
+
+  Object.entries(grouped).sort((a, b) => b[1] - a[1]).forEach(([catId, val]) => {
+    const cat = CATEGORIES.find(c => c.id === catId) || CATEGORIES[7];
+    const pct = val / exp;
+    const dash = pct * circ;
+    circles += <circle cx="90" cy="90" r="${r}" fill="none" stroke="${cat.color}" stroke-width="18"
+      stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)"/>;
+    offset += dash;
+    rows += 
+      <div class="cat-row">
+        <div><span class="cat-dot" style="background:${cat.color}"></span>${state.lang === 'mm' ? cat.mm : cat.en} (${Math.round(pct * 100)}%)</div>
+        <strong>${fmtMoney(val)}</strong>
+      </div>;
+  });
+
+  svg.innerHTML = circles;
+  breakdown.innerHTML = rows;
+}
+[12/2/2026 9:14 PM] Nove: /* Modal & CRUD */
+function renderCatGrid() {
+  const grid = document.getElementById('tx-cat-grid');
+  grid.innerHTML = CATEGORIES.map(c => 
+    <div class="cat-chip ${state.modalCat === c.id ? 'selected' : ''}" onclick="selectModalCat('${c.id}')">
+      ${ICONS[c.id]}
+      <span>${state.lang === 'mm' ? c.mm : c.en}</span>
+    </div>).join('');
+}
+
+function selectModalCat(id) {
+  state.modalCat = id;
+  renderCatGrid();
+}
+
+function setModalType(type) {
+  state.modalType = type;
+  document.getElementById('tx-type-inc').classList.toggle('active', type === 'income');
+  document.getElementById('tx-type-exp').classList.toggle('active', type === 'expense');
+}
+
+function openTxModal() {
+  document.getElementById('tx-id').value = '';
+  document.getElementById('tx-amount').value = '';
+  document.getElementById('tx-title').value = '';
+  document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10);
+  setModalType('income');
+  state.modalCat = 'salary';
+  renderCatGrid();
+  document.getElementById('tx-modal').classList.add('open');
+}
+
+function editTx(id) {
+  const tx = state.transactions.find(t => t.id === id);
+  if (!tx) return;
+  document.getElementById('tx-id').value = tx.id;
+  document.getElementById('tx-amount').value = tx.amount;
+  document.getElementById('tx-title').value = tx.title;
+  document.getElementById('tx-date').value = tx.date;
+  setModalType(tx.type);
+  state.modalCat = tx.category;
+  renderCatGrid();
+  document.getElementById('tx-modal').classList.add('open');
+}
+
+function closeTxModal() {
+  document.getElementById('tx-modal').classList.remove('open');
+}
+
+function saveTransaction() {
+  const id = document.getElementById('tx-id').value;
+  const amount = parseFloat(document.getElementById('tx-amount').value);
+  const date = document.getElementById('tx-date').value || new Date().toISOString().slice(0, 10);
+  let title = document.getElementById('tx-title').value.trim();
+
+  if (!amount || amount <= 0) {
+    showToast('Enter a valid amount');
+    return;
+  }
+  if (!title) {
+    const cat = CATEGORIES.find(c => c.id === state.modalCat) || CATEGORIES[7];
+    title = state.lang === 'mm' ? cat.mm : cat.en;
+  }
+
+  if (id) {
+    const idx = state.transactions.findIndex(t => t.id === id);
+    if (idx > -1) state.transactions[idx] = { id, type: state.modalType, title, amount, category: state.modalCat, date };
+  } else {
+    state.transactions.push({ id: Date.now().toString(), type: state.modalType, title, amount, category: state.modalCat, date });
+  }
+
+  saveState();
+  closeTxModal();
+  renderAll();
+  showToast(state.lang === 'mm' ? 'စာရင်းသိမ်းပြီးပါပြီ' : 'Transaction saved');
+}
+
+function deleteTx(id) {
+  state.transactions = state.transactions.filter(t => t.id !== id);
+  saveState();
+  renderAll();
+  showToast(state.lang === 'mm' ? 'ဖျက်ပြီးပါပြီ' : 'Deleted');
+}
+
+/* Financial Calculators */
+let lastNetSalary = 0;
+function calcSalary() {
+  const base = parseFloat(document.getElementById('sal-base').value) || 0;
+  const days = parseFloat(document.getElementById('sal-days').value) || 26;
+  const otHrs = parseFloat(document.getElementById('sal-ot-hrs').value) || 0;
+  const otMult = parseFloat(document.getElementById('sal-ot-rate').value) || 1.5;
+  const bonus = parseFloat(document.getElementById('sal-bonus').value) || 0;
+  const deduct = parseFloat(document.getElementById('sal-deduct').value) || 0;
+
+  const daily = days > 0 ? base / days : 0;
+  const hourly = daily / 8;
+  const otPay = hourly * otMult * otHrs;
+  lastNetSalary = Math.max(0, base + otPay + bonus - deduct);
+
+  document.getElementById('sal-daily-out').textContent = fmtMoney(daily);
+  document.getElementById('sal-ot-out').textContent = fmtMoney(otPay);
+  document.getElementById('sal-net-out').textContent = fmtMoney(lastNetSalary);
+}
+
+function logSalaryToLedger() {
+[12/2/2026 9:14 PM] Nove: calcSalary();
+  if (lastNetSalary <= 0) return;
+  const today = new Date().toISOString().slice(0, 10);
+  state.transactions.push({
+    id: Date.now().toString(),
+    type: 'income',
+    title: state.lang === 'mm' ? 'လစာနှင့် အချိန်ပိုကြေး' : 'Net Salary & OT',
+    amount: Math.round(lastNetSalary),
+    category: 'salary',
+    date: today
+  });
+  saveState();
+  renderAll();
+  switchTab('ledger');
+  showToast(state.lang === 'mm' ? 'လစာစာရင်းသွင်းပြီးပါပြီ' : 'Salary added to Ledger');
+}
+
+function calcBudget() {
+  const inc = parseFloat(document.getElementById('bud-income').value) || 0;
+  document.getElementById('bud-needs-val').textContent = fmtMoney(inc * 0.5);
+  document.getElementById('bud-wants-val').textContent = fmtMoney(inc * 0.3);
+  document.getElementById('bud-save-val').textContent = fmtMoney(inc * 0.2);
+}
+
+function calcGoal() {
+  const target = parseFloat(document.getElementById('sav-target').value) || 0;
+  const curr = parseFloat(document.getElementById('sav-current').value) || 0;
+  const mo = parseFloat(document.getElementById('sav-monthly').value) || 0;
+
+  const pct = target > 0 ? Math.min(100, Math.round((curr / target) * 100)) : 100;
+  const rem = Math.max(0, target - curr);
+  const months = rem === 0 ? 0 : (mo > 0 ? Math.ceil(rem / mo) : '∞');
+
+  document.getElementById('sav-pct-out').textContent = pct + '%';
+  document.getElementById('sav-bar').style.width = pct + '%';
+  document.getElementById('sav-months-out').textContent = months + (state.lang === 'mm' ? ' လ' : ' Months');
+}
+
+function calcEMI() {
+  const p = parseFloat(document.getElementById('emi-amount').value) || 0;
+  const annual = parseFloat(document.getElementById('emi-rate').value) || 0;
+  const n = parseFloat(document.getElementById('emi-months').value) || 1;
+  const r = annual / 12 / 100;
+
+  let emi = 0;
+  if (r === 0) {
+    emi = p / n;
+  } else {
+    const pow = Math.pow(1 + r, n);
+    emi = (p * r * pow) / (pow - 1);
+  }
+  const total = emi * n;
+  const interest = Math.max(0, total - p);
+
+  document.getElementById('emi-monthly-out').textContent = fmtMoney(emi);
+  document.getElementById('emi-interest-out').textContent = fmtMoney(interest);
+  document.getElementById('emi-total-out').textContent = fmtMoney(total);
+}
+
+/* Backup & Restore */
+function copyBackupJSON() {
+  const json = JSON.stringify(state);
+  document.getElementById('backup-area').value = json;
+  navigator.clipboard?.writeText(json);
+  showToast('Backup copied to clipboard');
+}
+
+async function exportBackupFile() {
+  const json = JSON.stringify(state, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const file = new File([blob], 'auraledger-backup.json', { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: 'AuraLedger Backup' });
+      return;
+    } catch (e) {}
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'auraledger-backup.json';
+  a.click();
+  showToast('Backup exported');
+}
+
+function restoreBackupJSON() {
+  try {
+    const parsed = JSON.parse(document.getElementById('backup-area').value.trim());
+    if (!parsed || !Array.isArray(parsed.transactions)) throw new Error();
+    state = { ...state, ...parsed };
+    saveState();
+    applyThemeAndLang();
+    renderAll();
+    showToast('Backup restored successfully');
+  } catch (e) {
+    showToast('Invalid backup JSON');
+  }
+}
+
+function renderAll() {
+  renderSummary();
+  renderLedger();
+  renderAnalytics();
+  calcSalary();
+  calcBudget();
+  calcGoal();
+  calcEMI();
+}
+
+(function init() {
+  document.getElementById('brand-icon').innerHTML = ICONS.brand;
+  document.getElementById('month-filter').value = new Date().toISOString().slice(0, 7);
+  loadState();
+  applyThemeAndLang();
+  renderAll();
+})();
+</script>
+</body>
+</html>
